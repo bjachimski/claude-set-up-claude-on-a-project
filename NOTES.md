@@ -14,10 +14,6 @@ The command rules are listed for both Bash and PowerShell because Claude Code ca
 
 **Known limit:** the force-push rule only matches when the flag comes straight after `git push`. `git push origin main --force` is not denied, but it still triggers the ask rule.
 
-## .gitignore fix
-
-The entries after `node_modules/` were indented, and Git treats leading spaces as part of the name, so `.env` and `.claude/settings.local.json` were not actually ignored. I removed the spaces and confirmed both are ignored now with `git check-ignore`.
-
 ## Verification
 
 ### `/memory`
