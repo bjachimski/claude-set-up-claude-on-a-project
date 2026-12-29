@@ -14,8 +14,12 @@
       "Read(./.env)",
       "Bash(git push --force:*)",
       "Bash(git push -f:*)",
+      "Bash(git push *--force*)",
+      "Bash(git push * -f*)",
       "PowerShell(git push --force:*)",
-      "PowerShell(git push -f:*)"
+      "PowerShell(git push -f:*)",
+      "PowerShell(git push *--force*)",
+      "PowerShell(git push * -f*)"
     ]
   }
 }
