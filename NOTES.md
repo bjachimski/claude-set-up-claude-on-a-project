@@ -16,10 +16,12 @@ The command rules are listed for both Bash and PowerShell because Claude Code ca
 
 **Without the deny rules:** Claude could read real secrets from `.env` into the conversation, or overwrite commits on the remote with a force-push.
 
-**Known limit:** `git push origin +main` also force-pushes and is not denied. It still triggers the ask rule, which I think is enough because I have to approve it first.
+**Force-push coverage:** `git push` is denied with `--force` or `-f` in any position, with the combined `-uf` or `-fu` flags, or with a `+` refspec such as `git push origin +main`. The rules also block `--force-with-lease` and any branch name containing `+`.
+
+**Known limit:** the rules match command text starting with `git push`, so a form like `git -C . push --force` is not covered. Branch protection on GitHub is the stronger safeguard.
 
 ## Verification
 
 - `/memory` and `/permissions` showed the expected setup.
-- The PowerShell rules apply: a harmless dry-run force-push through PowerShell was denied.
+- Harmless dry-run force-pushes were denied: `--force` in PowerShell, `+main` in Bash and PowerShell, and `-uf` in Bash. A normal dry-run push was still allowed.
 - Claude answered "How do I run the tests here?" correctly.

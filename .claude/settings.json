@@ -13,13 +13,17 @@
     "deny": [
       "Read(./.env)",
       "Bash(git push --force:*)",
-      "Bash(git push -f:*)",
+      "Bash(git push -f*)",
       "Bash(git push *--force*)",
       "Bash(git push * -f*)",
+      "Bash(git push *-uf*)",
+      "Bash(git push *+*)",
       "PowerShell(git push --force:*)",
-      "PowerShell(git push -f:*)",
+      "PowerShell(git push -f*)",
       "PowerShell(git push *--force*)",
-      "PowerShell(git push * -f*)"
+      "PowerShell(git push * -f*)",
+      "PowerShell(git push *-uf*)",
+      "PowerShell(git push *+*)"
     ]
   }
 }
