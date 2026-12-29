@@ -24,8 +24,14 @@ The entries after `node_modules/` were indented, and Git treats leading spaces a
 
 ## Verification
 
-TODO: run these in a fresh session, then replace this section with the results.
+Run all the tests from the project root:
 
-- `/memory` shows `CLAUDE.md` loaded:
-- `/permissions` shows the allow, ask and deny rules:
-- "How do I run the tests here?" is answered from `CLAUDE.md`:
+npm test
+
+To run a single test file:
+
+node --test tests/users.test.js
+
+If you haven't installed the dependencies yet, run npm install first. You don't need to start the server, because the tests import app directly.
+
+CI also runs the linter on every push, so it's worth running npm run lint before you push.

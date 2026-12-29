@@ -1,6 +1,6 @@
 # Users API
 
-Small Express REST API for users and health checks, backed by an in-memory store (data resets on restart).
+Small Express REST API for users and health checks, backed by an in-memory store (data resets on restart). Only this change made here.
 
 ## Commands
 
