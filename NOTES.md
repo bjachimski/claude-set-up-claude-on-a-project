@@ -26,7 +26,12 @@ The entries after `node_modules/` were indented, and Git treats leading spaces a
 
 ### `/memory`
 
-`/memory` opened the project's `CLAUDE.md` as `./CLAUDE.md`. Its contents were also loaded into the session.
+  ❯ Auto-memory  on
+    for every project on this computer that has no setting of its own
+
+  ❯ Project instructions   Checked in at ./CLAUDE.md
+    User instructions      Saved in ~/.claude/CLAUDE.md
+    Open auto-memory folder
 
 ### `/permissions`
 
