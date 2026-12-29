@@ -14,30 +14,12 @@
 
 The command rules are listed for both Bash and PowerShell because Claude Code can use either on Windows.
 
-**Without the deny rules:** Claude could read real secrets from `.env` into the conversation, and from there they could end up in code, logs or a commit. A force-push could overwrite commits on the remote, including someone else's work.
+**Without the deny rules:** Claude could read real secrets from `.env` into the conversation, or overwrite commits on the remote with a force-push.
 
-**Force-push coverage:** the deny rules match `--force` or `-f` anywhere after `git push`, so `git push origin main --force` is denied too. They also block the safer `--force-with-lease`.
-
-**Known limit:** the rules match command text, so other ways to force-push, such as `git push origin +main`, are not denied. That one still triggers the ask rule.
+**Known limit:** `git push origin +main` also force-pushes and is not denied. It still triggers the ask rule, which I think is enough because I have to approve it first.
 
 ## Verification
 
-### `/memory`
-
-showed the expected setup
-
-### `/permissions`
-
-showed the expected setup, including the PowerShell rules and the broader force-push rules
-
-### "How do I run the tests here?"
-
-Run all the tests from the project root:
-
-npm test
-
-To run a single test file:
-
-node --test tests/users.test.js
-
-If you haven't installed the dependencies yet, run npm install first. You don't need to start the server, because the tests import app directly.
+- `/memory` and `/permissions` showed the expected setup.
+- The PowerShell rules apply: a harmless dry-run force-push through PowerShell was denied.
+- Claude answered "How do I run the tests here?" correctly.
