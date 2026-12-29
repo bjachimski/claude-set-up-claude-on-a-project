@@ -26,20 +26,11 @@ The entries after `node_modules/` were indented, and Git treats leading spaces a
 
 ### `/memory`
 
-  ❯ Auto-memory  on
-    for every project on this computer that has no setting of its own
-
-  ❯ Project instructions   Checked in at ./CLAUDE.md
-    User instructions      Saved in ~/.claude/CLAUDE.md
-    Open auto-memory folder
+showed the expected setup
 
 ### `/permissions`
 
-`/permissions` showed these rules, matching `.claude/settings.json`, each listed for both Bash and PowerShell except the `Read` rule:
-
-- **Allow:** `npm test:*`, `npm run lint:*`
-- **Ask:** `git push:*`
-- **Deny:** `Read(./.env)`, `git push --force:*`, `git push -f:*`
+showed the expected setup
 
 ### "How do I run the tests here?"
 

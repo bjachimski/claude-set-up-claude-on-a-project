@@ -7,7 +7,7 @@ Small Express REST API for users and health checks, backed by an in-memory store
 - `npm run dev` - start with auto-reload on http://localhost:3000
 - `npm test` - run all tests
 - `node --test tests/users.test.js` - run one test file
-- `npm run lint` - run ESLint; CI runs lint and tests on every push
+- `npm run lint` - run ESLint
 
 ## Conventions
 
