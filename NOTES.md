@@ -24,6 +24,20 @@ The entries after `node_modules/` were indented, and Git treats leading spaces a
 
 ## Verification
 
+### `/memory`
+
+`/memory` opened the project's `CLAUDE.md` as `./CLAUDE.md`. Its contents were also loaded into the session.
+
+### `/permissions`
+
+`/permissions` showed these rules, matching `.claude/settings.json`, each listed for both Bash and PowerShell except the `Read` rule:
+
+- **Allow:** `npm test:*`, `npm run lint:*`
+- **Ask:** `git push:*`
+- **Deny:** `Read(./.env)`, `git push --force:*`, `git push -f:*`
+
+### "How do I run the tests here?"
+
 Run all the tests from the project root:
 
 npm test
