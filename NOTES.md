@@ -2,10 +2,6 @@
 
 ## CLAUDE.md
 
-**What I put in:** the commands used most often, four conventions, and a short map of the project. The conventions are the places where Claude could plausibly guess wrong: using ES modules instead of CommonJS, reaching for Jest instead of `node:test`, returning errors in a different shape, or keeping data in a route file instead of going through `db/store.js`. I also noted why `server.js` only listens when run directly, because changing that would affect the tests.
-
-**What I left out:** a list of endpoints and the user fields, since Claude can read those in the code and the list would go out of date. I also left out style rules that ESLint already checks, setup steps that are in the README, one-off tasks, and anything from `.env`. The file loads in every session, so each line should be worth reading every time.
-
 ## Permission rules
 
 - **Allow:** `npm test` and `npm run lint`. They are safe and run often, so approving them each time only slows things down.
@@ -43,5 +39,3 @@ To run a single test file:
 node --test tests/users.test.js
 
 If you haven't installed the dependencies yet, run npm install first. You don't need to start the server, because the tests import app directly.
-
-CI also runs the linter on every push, so it's worth running npm run lint before you push.
